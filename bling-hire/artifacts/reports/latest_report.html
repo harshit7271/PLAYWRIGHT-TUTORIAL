@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>BlingHire Demo Check Report</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; margin: 32px; color: #0f172a; background: #f8fafc; }
+    .card { background: #fff; border-radius: 12px; padding: 24px; max-width: 960px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; color: #fff; font-weight: 700; background: #dc2626; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>BlingHire Daily Health Check</h1>
+    <p><span class="badge">FAILED</span> &nbsp; <strong>Issue found at: 1. Sign In to BlingHire</strong></p>
+    <p><strong>Started:</strong> 2026-12-10 02:28:58<br/>
+       <strong>Finished:</strong> 2026-12-10 02:29:06<br/>
+       <strong>Duration:</strong> 8.0s</p>
+    <p><strong>Failure Screenshot:</strong> <code>C:\Users\samsung\OneDrive\Desktop\Alorica-automation\bling-hire\artifacts\screenshots\test_full_candidate_onboarding_journey[chromium]_failure.png</code></p>
+    <h3>Completed Steps (0/14)</h3>
+    <ul><li>No steps completed</li></ul>
+    <h3>Technical Log</h3>
+    <pre>[2026-12-10 02:28:58] Starting BlingHire Demo Health Check...
+============================= test session starts =============================
+platform win32 -- Python 3.14.2, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\samsung\OneDrive\Desktop\Alorica-automation\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\samsung\OneDrive\Desktop\Alorica-automation\bling-hire
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.15.1, base-url-2.1.0, playwright-0.9.0, xdist-3.8.0
+collecting ... collected 2 items / 1 deselected / 1 selected
+
+tests/test_blinghire_e2e.py::test_full_candidate_onboarding_journey[chromium]
+-------------------------------- live log call --------------------------------
+02:29:00 [INFO] tests.test_blinghire_e2e - Starting BlingHire E2E journey (step_wait=1.5s, stage_wait=3.0s, transition_timeout=60000ms)
+02:29:00 [INFO] pages.blinghire_page - Step 1: Signing in at https://main.d16c69spnlg4oz.amplifyapp.com/blinghire/login/
+02:29:01 [INFO] pages.blinghire_page - Pausing 1.5s (after loading login page)
+02:29:02 [INFO] pages.blinghire_page - Pausing 1.5s (after filling &#x27;Email&#x27;)
+02:29:04 [INFO] pages.blinghire_page - Pausing 1.5s (after filling &#x27;Password&#x27;)
+FAILED
+------------------------------ live log teardown ------------------------------
+02:29:05 [WARNING] conftest - Could not capture failure screenshot: Page.screenshot: Target page, context or browser has been closed
+02:29:05 [ERROR] conftest - Saved failure Playwright trace to C:\Users\samsung\OneDrive\Desktop\Alorica-automation\bling-hire\artifacts\traces\test_full_candidate_onboarding_journey[chromium]_trace.zip
+
+
+================================== FAILURES ===================================
+______________ test_full_candidate_onboarding_journey[chromium] _______________
+tests\test_blinghire_e2e.py:71: in test_full_candidate_onboarding_journey
+    blinghire.login(
+pages\blinghire_page.py:314: in login
+    self._fill_textbox(&quot;Password&quot;, password, exact=True, use_last=False)
+pages\blinghire_page.py:212: in _fill_textbox
+    self.pause(f&quot;after filling &#x27;{name}&#x27;&quot;)
+pages\blinghire_page.py:61: in pause
+    self.page.wait_for_timeout(int(duration * 1000))
+..\.venv\Lib\site-packages\playwright\sync_api\_generated.py:12696: in wait_for_timeout
+    self._sync(
+..\.venv\Lib\site-packages\playwright\_impl\_page.py:1142: in wait_for_timeout
+    await self._main_frame.wait_for_timeout(timeout)
+..\.venv\Lib\site-packages\playwright\_impl\_frame.py:924: in wait_for_timeout
+    await self._channel.send(&quot;waitForTimeout&quot;, None, {&quot;waitTimeout&quot;: timeout})
+..\.venv\Lib\site-packages\playwright\_impl\_connection.py:76: in send
+    return await self._connection.wrap_api_call(
+..\.venv\Lib\site-packages\playwright\_impl\_connection.py:632: in wrap_api_call
+    raise rewrite_error(error, f&quot;{parsed_st[&#x27;apiName&#x27;]}: {error}&quot;) from None
+E   playwright._impl._errors.TargetClosedError: Page.wait_for_timeout: Target page, context or browser has been closed
+------------------------------ Captured log call ------------------------------
+INFO     tests.test_blinghire_e2e:test_blinghire_e2e.py:63 Starting BlingHire E2E journey (step_wait=1.5s, stage_wait=3.0s, transition_timeout=60000ms)
+INFO     pages.blinghire_page:blinghire_page.py:308 Step 1: Signing in at https://main.d16c69spnlg4oz.amplifyapp.com/blinghire/login/
+INFO     pages.blinghire_page:blinghire_page.py:60 Pausing 1.5s (after loading login page)
+INFO     pages.blinghire_page:blinghire_page.py:60 Pausing 1.5s (after filling &#x27;Email&#x27;)
+INFO     pages.blinghire_page:blinghire_page.py:60 Pausing 1.5s (after filling &#x27;Password&#x27;)
+---------------------------- Captured log teardown ----------------------------
+WARNING  conftest:conftest.py:121 Could not capture failure screenshot: Page.screenshot: Target page, context or browser has been closed
+ERROR    conftest:conftest.py:123 Saved failure Playwright trace to C:\Users\samsung\OneDrive\Desktop\Alorica-automation\bling-hire\artifacts\traces\test_full_candidate_onboarding_journey[chromium]_trace.zip
+=========================== short test summary info ===========================
+FAILED tests/test_blinghire_e2e.py::test_full_candidate_onboarding_journey[chromium]
+======================= 1 failed, 1 deselected in 6.84s =======================</pre>
+  </div>
+</body>
+</html>
